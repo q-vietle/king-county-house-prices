@@ -1,0 +1,11 @@
+# R session and editor state
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Reproducible local runs; a reviewed snapshot lives under reports/latest/.
+/outputs/
+/tmp/
+.DS_Store
+Thumbs.db

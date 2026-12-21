@@ -1,0 +1,16 @@
+"model","parameter","tuned","default"
+"rf","num.trees",500,300
+"rf","min.node.size",5,3
+"rf","mtry_frac",0.3,0.5
+"gbm","n.trees",800,500
+"gbm","interaction.depth",5,4
+"gbm","shrinkage",0.08,0.05
+"gbm","n.minobsinnode",10,10
+"gbm","bag.fraction",0.8,0.8
+"xgboost","nrounds",800,500
+"xgboost","eta",0.05,0.03
+"xgboost","max_depth",4,4
+"xgboost","subsample",0.7,0.8
+"xgboost","colsample_bytree",0.7,0.8
+"xgboost","min_child_weight",1,3
+"xgboost","lambda",0.5,2

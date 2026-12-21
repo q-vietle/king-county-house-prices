@@ -1,0 +1,64 @@
+"model","trial","is_default","params","cv_rmse_log1p","cv_medae_usd","cv_mdape_pct","seconds","best_so_far","is_best"
+"rf",0,TRUE,"num.trees=300; min.node.size=3; mtry_frac=0.5",0.174362321020172,38361.5457982466,8.56496485095111,17.5,0.174362321020172,FALSE
+"rf",1,FALSE,"num.trees=300; min.node.size=1; mtry_frac=0.9",0.175292705578137,38748.6752795409,8.62836859166451,29.96,0.174362321020172,FALSE
+"rf",2,FALSE,"num.trees=500; min.node.size=10; mtry_frac=0.7",0.1747708196992,38478.1404295127,8.62288061400501,27.89,0.174362321020172,FALSE
+"rf",3,FALSE,"num.trees=300; min.node.size=10; mtry_frac=0.3",0.17446202544851,37801.300214858,8.52616790927354,9.51000000000001,0.174362321020172,FALSE
+"rf",4,FALSE,"num.trees=500; min.node.size=10; mtry_frac=0.7",0.174728904849066,38422.6183708076,8.6078169674661,27.88,0.174362321020172,FALSE
+"rf",5,FALSE,"num.trees=500; min.node.size=5; mtry_frac=0.3",0.173904244649976,37751.2261258072,8.47529397952966,17.62,0.173904244649976,FALSE
+"rf",6,FALSE,"num.trees=300; min.node.size=10; mtry_frac=0.5",0.17438237968053,38405.181821971,8.55713460666473,13.67,0.173904244649976,FALSE
+"rf",7,FALSE,"num.trees=500; min.node.size=1; mtry_frac=0.3",0.173966957032412,37568.0184695595,8.48631909480745,21.57,0.173904244649976,FALSE
+"rf",8,FALSE,"num.trees=300; min.node.size=10; mtry_frac=0.5",0.174384096766744,38217.7657343858,8.56185037538946,13.61,0.173904244649976,FALSE
+"rf",9,FALSE,"num.trees=500; min.node.size=5; mtry_frac=0.7",0.174673415615364,38583.0677749716,8.58530986961757,32.65,0.173904244649976,FALSE
+"rf",10,FALSE,"num.trees=300; min.node.size=5; mtry_frac=0.4",0.174172847754918,37812.279995085,8.54015092266555,13.94,0.173904244649976,FALSE
+"rf",11,FALSE,"num.trees=300; min.node.size=10; mtry_frac=0.3",0.174488173735531,37646.3566879377,8.56324955613742,9.42000000000002,0.173904244649976,FALSE
+"rf",12,FALSE,"num.trees=500; min.node.size=3; mtry_frac=0.3",0.173932399268458,37600.1361061135,8.47594597913694,19.85,0.173904244649976,FALSE
+"rf",13,FALSE,"num.trees=300; min.node.size=1; mtry_frac=0.5",0.1741629191518,38219.0848850159,8.49491528425936,18.42,0.173904244649976,FALSE
+"rf",14,FALSE,"num.trees=300; min.node.size=5; mtry_frac=0.9",0.17549539035417,38816.5723523453,8.645912119476,25.01,0.173904244649976,FALSE
+"rf",15,FALSE,"num.trees=300; min.node.size=5; mtry_frac=0.5",0.174300077203829,38103.1469876991,8.53245314884435,15.46,0.173904244649976,FALSE
+"rf",16,FALSE,"num.trees=300; min.node.size=10; mtry_frac=0.3",0.174420589537739,37673.5787902534,8.51268001443065,9.47000000000003,0.173904244649976,FALSE
+"rf",17,FALSE,"num.trees=500; min.node.size=5; mtry_frac=0.3",0.173809539426241,37547.0009995338,8.45956424757057,17.31,0.173809539426241,TRUE
+"rf",18,FALSE,"num.trees=500; min.node.size=5; mtry_frac=0.5",0.173990497697585,38126.4922465227,8.5460027932358,25.28,0.173809539426241,FALSE
+"rf",19,FALSE,"num.trees=300; min.node.size=5; mtry_frac=0.7",0.174898576995544,38358.6102881335,8.57868809022436,19.69,0.173809539426241,FALSE
+"rf",20,FALSE,"num.trees=300; min.node.size=10; mtry_frac=0.4",0.174221334484766,38178.7474693984,8.54877605912382,11.07,0.173809539426241,FALSE
+"gbm",0,TRUE,"n.trees=500; interaction.depth=4; shrinkage=0.05; n.minobsinnode=10; bag.fraction=0.8",0.16923820938333,39614.0038382153,8.87380078984955,26.18,0.16923820938333,FALSE
+"gbm",1,FALSE,"n.trees=800; interaction.depth=7; shrinkage=0.02; n.minobsinnode=10; bag.fraction=1",0.168443965644596,39395.9549340957,8.75056262686986,64,0.168443965644596,FALSE
+"gbm",2,FALSE,"n.trees=800; interaction.depth=3; shrinkage=0.05; n.minobsinnode=5; bag.fraction=1",0.168964232362607,39697.920543679,8.89154813167525,28.12,0.168443965644596,FALSE
+"gbm",3,FALSE,"n.trees=300; interaction.depth=6; shrinkage=0.02; n.minobsinnode=5; bag.fraction=0.7",0.181317732410464,42855.5319766611,9.59682394753763,25.7,0.168443965644596,FALSE
+"gbm",4,FALSE,"n.trees=500; interaction.depth=3; shrinkage=0.08; n.minobsinnode=10; bag.fraction=0.8",0.168435719742555,39818.642040048,8.86707307766797,19.8299999999999,0.168435719742555,FALSE
+"gbm",5,FALSE,"n.trees=500; interaction.depth=5; shrinkage=0.02; n.minobsinnode=5; bag.fraction=0.7",0.175520489406693,41602.4898061706,9.23229498669426,34.6600000000001,0.168435719742555,FALSE
+"gbm",6,FALSE,"n.trees=300; interaction.depth=6; shrinkage=0.05; n.minobsinnode=10; bag.fraction=0.7",0.169520726367297,39958.7512956965,8.87077510193548,24.5899999999999,0.168435719742555,FALSE
+"gbm",7,FALSE,"n.trees=300; interaction.depth=3; shrinkage=0.05; n.minobsinnode=5; bag.fraction=0.6",0.176603911848148,41981.8154530326,9.4486663242573,14.02,0.168435719742555,FALSE
+"gbm",8,FALSE,"n.trees=800; interaction.depth=5; shrinkage=0.03; n.minobsinnode=20; bag.fraction=1",0.168293428237259,39115.6056919568,8.71552170003681,46.6500000000001,0.168293428237259,FALSE
+"gbm",9,FALSE,"n.trees=800; interaction.depth=6; shrinkage=0.03; n.minobsinnode=10; bag.fraction=0.6",0.165672511724467,38503.4642525588,8.58711355045677,62.29,0.165672511724467,FALSE
+"gbm",10,FALSE,"n.trees=800; interaction.depth=5; shrinkage=0.08; n.minobsinnode=10; bag.fraction=0.7",0.163010146343482,37232.3610113985,8.37365439464955,50.25,0.163010146343482,FALSE
+"gbm",11,FALSE,"n.trees=300; interaction.depth=3; shrinkage=0.02; n.minobsinnode=20; bag.fraction=1",0.193769461800068,45870.9320114086,10.3021083687937,12.46,0.163010146343482,FALSE
+"gbm",12,FALSE,"n.trees=500; interaction.depth=3; shrinkage=0.02; n.minobsinnode=5; bag.fraction=1",0.182781426938408,43351.5636797749,9.76115965842819,19.74,0.163010146343482,FALSE
+"gbm",13,FALSE,"n.trees=800; interaction.depth=3; shrinkage=0.05; n.minobsinnode=5; bag.fraction=0.7",0.168578395480944,39344.6330317018,8.87422435296655,31.6899999999999,0.163010146343482,FALSE
+"gbm",14,FALSE,"n.trees=800; interaction.depth=5; shrinkage=0.02; n.minobsinnode=5; bag.fraction=1",0.171840713628809,40124.935887859,8.99529619132104,48.59,0.163010146343482,FALSE
+"gbm",15,FALSE,"n.trees=800; interaction.depth=5; shrinkage=0.08; n.minobsinnode=10; bag.fraction=0.8",0.16252391779074,37275.0867837214,8.28757493476625,51.5799999999999,0.16252391779074,TRUE
+"gbm",16,FALSE,"n.trees=300; interaction.depth=6; shrinkage=0.02; n.minobsinnode=20; bag.fraction=1",0.181757649987176,42734.3247339814,9.54379628560468,23.95,0.16252391779074,FALSE
+"gbm",17,FALSE,"n.trees=500; interaction.depth=5; shrinkage=0.02; n.minobsinnode=20; bag.fraction=0.7",0.175337577297756,41331.6327897943,9.22283014325465,34.4200000000001,0.16252391779074,FALSE
+"gbm",18,FALSE,"n.trees=500; interaction.depth=5; shrinkage=0.05; n.minobsinnode=10; bag.fraction=0.8",0.167245078607642,39172.939558869,8.74515347932461,31.77,0.16252391779074,FALSE
+"gbm",19,FALSE,"n.trees=300; interaction.depth=5; shrinkage=0.03; n.minobsinnode=20; bag.fraction=0.7",0.177002006947258,41690.3040975985,9.35490482928628,21.8,0.16252391779074,FALSE
+"gbm",20,FALSE,"n.trees=800; interaction.depth=6; shrinkage=0.03; n.minobsinnode=10; bag.fraction=0.6",0.165672511724467,38503.4642525588,8.58711355045677,62.3699999999999,0.16252391779074,FALSE
+"xgboost",0,TRUE,"nrounds=500; eta=0.03; max_depth=4; subsample=0.8; colsample_bytree=0.8; min_child_weight=3; lambda=2",0.165749608986652,38277.8464950387,8.60693030760553,3.37999999999988,0.165749608986652,FALSE
+"xgboost",1,FALSE,"nrounds=800; eta=0.1; max_depth=7; subsample=0.7; colsample_bytree=1; min_child_weight=3; lambda=1",0.164152590403552,36793.8348045468,8.27623917961891,8.96000000000004,0.164152590403552,FALSE
+"xgboost",2,FALSE,"nrounds=800; eta=0.02; max_depth=5; subsample=0.6; colsample_bytree=1; min_child_weight=1; lambda=5",0.162552015131279,37258.1837144897,8.30886188618703,7.08000000000015,0.162552015131279,FALSE
+"xgboost",3,FALSE,"nrounds=300; eta=0.08; max_depth=3; subsample=0.6; colsample_bytree=0.7; min_child_weight=1; lambda=5",0.167110323225769,38731.6215175165,8.69977881365745,2.24000000000001,0.162552015131279,FALSE
+"xgboost",4,FALSE,"nrounds=500; eta=0.02; max_depth=6; subsample=0.7; colsample_bytree=0.8; min_child_weight=5; lambda=2",0.163412983399434,36945.0601945968,8.27359499232018,4.91999999999985,0.162552015131279,FALSE
+"xgboost",5,FALSE,"nrounds=500; eta=0.05; max_depth=3; subsample=0.6; colsample_bytree=0.7; min_child_weight=5; lambda=2",0.166299612196044,38223.2413699568,8.65444057085584,3.08000000000015,0.162552015131279,FALSE
+"xgboost",6,FALSE,"nrounds=300; eta=0.08; max_depth=5; subsample=0.7; colsample_bytree=0.7; min_child_weight=5; lambda=10",0.162392634099505,36680.0447729551,8.24419145592018,2.86999999999989,0.162392634099505,FALSE
+"xgboost",7,FALSE,"nrounds=300; eta=0.02; max_depth=3; subsample=0.6; colsample_bytree=0.5; min_child_weight=1; lambda=10",0.183558636337277,42985.3826563606,9.66384390979167,2.17000000000007,0.162392634099505,FALSE
+"xgboost",8,FALSE,"nrounds=800; eta=0.05; max_depth=8; subsample=1; colsample_bytree=1; min_child_weight=5; lambda=5",0.163316716635607,36163.4973513003,8.1347814491718,10.8299999999999,0.162392634099505,FALSE
+"xgboost",9,FALSE,"nrounds=800; eta=0.08; max_depth=8; subsample=0.7; colsample_bytree=0.5; min_child_weight=3; lambda=0.5",0.164370739455249,36040.7745057101,8.10333629541922,10.28,0.162392634099505,FALSE
+"xgboost",10,FALSE,"nrounds=800; eta=0.05; max_depth=4; subsample=0.7; colsample_bytree=0.7; min_child_weight=1; lambda=0.5",0.160554765710445,36548.9331387542,8.18098792990274,5.07999999999993,0.160554765710445,TRUE
+"xgboost",11,FALSE,"nrounds=300; eta=0.02; max_depth=3; subsample=0.8; colsample_bytree=1; min_child_weight=3; lambda=0.5",0.182107115456641,42890.5028371928,9.5885505680751,2.08000000000015,0.160554765710445,FALSE
+"xgboost",12,FALSE,"nrounds=500; eta=0.02; max_depth=7; subsample=0.6; colsample_bytree=1; min_child_weight=1; lambda=5",0.163291367635094,36520.3490831063,8.20265635528077,6.65999999999985,0.160554765710445,FALSE
+"xgboost",13,FALSE,"nrounds=800; eta=0.02; max_depth=5; subsample=0.6; colsample_bytree=0.7; min_child_weight=1; lambda=5",0.162450326409844,37054.2992318478,8.22774198099086,6.71000000000004,0.160554765710445,FALSE
+"xgboost",14,FALSE,"nrounds=800; eta=0.05; max_depth=7; subsample=1; colsample_bytree=0.5; min_child_weight=10; lambda=2",0.160897680133232,35738.6010688209,8.00519647820329,7.01999999999998,0.160554765710445,FALSE
+"xgboost",15,FALSE,"nrounds=800; eta=0.05; max_depth=8; subsample=0.8; colsample_bytree=0.7; min_child_weight=10; lambda=1",0.161817824847985,35812.967762794,8.10938277275193,9.37000000000012,0.160554765710445,FALSE
+"xgboost",16,FALSE,"nrounds=300; eta=0.08; max_depth=3; subsample=1; colsample_bytree=1; min_child_weight=5; lambda=5",0.167389803499641,38756.8580916098,8.70223536208246,2,0.160554765710445,FALSE
+"xgboost",17,FALSE,"nrounds=500; eta=0.05; max_depth=3; subsample=0.8; colsample_bytree=0.7; min_child_weight=5; lambda=5",0.166120138098785,38129.3172742692,8.66352117995212,2.96000000000004,0.160554765710445,FALSE
+"xgboost",18,FALSE,"nrounds=500; eta=0.05; max_depth=5; subsample=0.7; colsample_bytree=0.8; min_child_weight=10; lambda=2",0.161664271054183,36962.6193546709,8.22121509702618,4.11999999999989,0.160554765710445,FALSE
+"xgboost",19,FALSE,"nrounds=300; eta=0.05; max_depth=8; subsample=1; colsample_bytree=1; min_child_weight=5; lambda=1",0.164356191022396,36409.2969355092,8.1037102937842,4.91000000000008,0.160554765710445,FALSE
+"xgboost",20,FALSE,"nrounds=800; eta=0.08; max_depth=4; subsample=0.7; colsample_bytree=0.5; min_child_weight=5; lambda=5",0.160998162428282,36462.2063913401,8.20231738779808,5.47000000000003,0.160554765710445,FALSE

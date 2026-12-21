@@ -1,0 +1,8 @@
+"model","label","family","scaled","tuning"
+"ols","Linear regression (OLS)","Linear","yes","None"
+"ridge","Ridge","Linear, L2 penalty","yes","Penalty strength chosen by 5-fold CV inside each fit"
+"lasso","Lasso","Linear, L1 penalty","yes","Penalty strength chosen by 5-fold CV inside each fit"
+"elasticnet","Elastic net","Linear, L1 + L2 penalty","yes","Strength and L1 share chosen by 5-fold CV inside each fit"
+"rf","Random forest","Bagged trees","no","Fixed: 300 trees, at least 3 rows per leaf, half the features per split"
+"gbm","Gradient boosting (gbm)","Boosting","no","Fixed: 500 trees, depth 4, learning rate 0.05, 80% row sampling"
+"xgboost","XGBoost","Boosting","no","Fixed: 500 trees, depth 4, learning rate 0.03"
