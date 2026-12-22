@@ -8,7 +8,7 @@ write_model_figures <- function(output_dir) {
     path <- file.path(output_dir, folder, paste0(file, ".csv"))
     if (file.exists(path)) suppressWarnings(utils::read.csv(path, stringsAsFactors = FALSE, colClasses = c(zipcode = "character", feature_set = "character"))) else NULL
   }
-  usd_axis <- function(x) ifelse(x >= 1e6, paste0("$", x / 1e6, "m"), ifelse(x >= 1e3, paste0("$", x / 1e3, "k"), paste0("$", x)))
+  usd_axis <- function(x) ifelse(x >= 1e6, paste0("$", signif(x / 1e6, 3), "m"), ifelse(x >= 1e3, paste0("$", signif(x / 1e3, 3), "k"), paste0("$", signif(x, 3))))
   save <- function(name, draw, width = 1800, height = 1100, footer = "") {
     grDevices::png(file.path(figure_dir, paste0("eda-", name, ".png")), width = width, height = height, res = 160, pointsize = 14, bg = cream)
     on.exit(grDevices::dev.off(), add = TRUE)
