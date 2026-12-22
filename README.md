@@ -25,7 +25,13 @@ median as follows:
 | Median price | $393,849 | $226,408 | $150,000 | -0.06 | 31.0% |
 | XGBoost (tuned) | $131,898 | $62,059 | $35,668 | 0.88 | 84.5% |
 
-Source: `reports/latest/final/final_metrics.csv`. All metrics are in US dollars;
+**A harder and more realistic test: predicting later sales.** The table above mixes
+early and late sales. When the models learn from sales before 10 March 2015 and
+predict the 4,331 sales from then on, the untuned XGBoost model's mean absolute error
+is $76,094, against $65,027 for the same model on the random split (17% higher). The
+time-based figure is the better guide to how the model would do on new listings.
+
+Source: `reports/latest/final/final_metrics.csv` and `reports/latest/modeling/ev_test.csv`. All metrics are in US dollars;
 the models fit log1p price and predictions are transformed back.
 
 ## Pipeline
