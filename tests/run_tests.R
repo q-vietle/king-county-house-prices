@@ -124,6 +124,8 @@ main <- function() {
   run_eda_tests(project_root, eda, check, assert_close, expect_error)
   source(file.path(project_root, "tests", "test_features.R"), local = TRUE)
   run_feature_tests(project_root, check, assert_close)
+  source(file.path(project_root, "tests", "test_validation.R"), local = TRUE)
+  run_validation_tests(project_root, loaded$data, check, assert_close)
 
   check("Validation and EDA preserve the original dataset bytes", {
     stopifnot(original_md5 == "8734af0034add72e884a041524989c62",

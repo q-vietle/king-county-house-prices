@@ -293,7 +293,7 @@ report_model_parts <- function(output_dir, eda, fe, ev, h) {
               paste0(time_line, trend_text, if (!is.null(period_line)) paste0(" ", period_line) else ""))
   }
   if (!is.null(ev) || !is.null(fe) || !is.null(tu)) {
-    add_limit("Validation", "**Folds are grouped by property, not by area.** A house never appears in both training and test, but other homes from the same neighbourhood do.",
+    add_limit("Validation", "**Folds are grouped by property, not by area.** In cross-validation and the random split, a house never appears in both training and test, but other homes from the same neighbourhood do. In the time-based split, some later sales are of a house that was also sold earlier (section 5.1).",
               paste0("The scores describe valuing a home in an area that already has sales in the data, which is the usual case inside the county. They do not measure areas with no nearby sales, such as a new development or another county",
                      if (!is.null(fi)) paste0("; location features carry ", pct(loc_share), " of the model's attributions, so that case matters") else "", ". This has not been tested here."))
     seen <- c(if (!is.null(fe)) "{{fe-leakage}}", if (!is.null(ev)) "{{ev-test}}", if (!is.null(tu)) "{{tune-compare}}", if (!is.null(fi)) "{{final-diag}}")

@@ -30,7 +30,7 @@ main <- function(args) {
   seed <- 42L
   trials <- 20L
   if (length(args) %% 2 != 0) stop("Options require a value.")
-  for (i in seq(1L, length(args), by = 2L)) {
+  for (i in 2L * seq_len(length(args) / 2) - 1L) {
     switch(args[[i]], "--data" = data_path <- args[[i + 1L]], "--output" = output_dir <- args[[i + 1L]],
            "--seed" = seed <- as.integer(args[[i + 1L]]), "--trials" = trials <- as.integer(args[[i + 1L]]),
            stop("Unknown option: ", args[[i]]))

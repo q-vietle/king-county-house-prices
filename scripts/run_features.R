@@ -30,7 +30,7 @@ main <- function(args) {
   output_dir <- file.path(project_root, "outputs")
   seed <- 42L
   if (length(args) %% 2 != 0) stop("Options require a value.")
-  for (i in seq(1L, length(args), by = 2L)) {
+  for (i in 2L * seq_len(length(args) / 2) - 1L) {
     switch(args[[i]], "--data" = data_path <- args[[i + 1L]], "--output" = output_dir <- args[[i + 1L]],
            "--seed" = seed <- as.integer(args[[i + 1L]]), stop("Unknown option: ", args[[i]]))
   }

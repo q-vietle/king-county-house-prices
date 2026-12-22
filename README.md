@@ -1,112 +1,78 @@
-# Why does a house-price model miss?
+# Predicting house prices in King County, Washington
 
-21,613 houses were sold around Seattle between May 2014 and May 2015. I built a model that predicts the price of each one and is typically off by 8%. When it is wrong, why?
+This project predicts the sale price of 21,613 houses sold around Seattle between May 2014 and May 2015. On the 4,331 most recent sales, a tuned XGBoost model has a median absolute error of 10.0% and a mean absolute error of $74,100, which is 13% below linear regression. Two sources of error stand out: prices rose in spring 2015 faster than the model followed, and the file describes a resold house with one fixed record. Adding the sale date and refitting monthly lowers the mean absolute error to $66,900.
 
-<p align="center"><img src="reports/figures/map.png" width="520" alt="Map of 21,613 sales coloured by price per square foot. Prices are highest by the water and near downtown"></p>
+Methods: R, seven model families, cross-validation grouped by property, a time-based test set, bootstrap intervals and SHAP values. [Full report](https://q-vietle.github.io/projects/king-county/)
 
-[Full report](https://q-vietle.github.io/projects/king-county/)
+<p align="center"><img src="reports/figures/map.png" width="500" alt="Map of 21,613 sales colored by price per square foot. Prices are highest by the water and near downtown Seattle"></p>
 
-## The model
+## Model comparison
 
-I compared seven models on houses they had not seen, always keeping all sales of one house on the same side.
+The models use size, quality grade, age, ZIP code, coordinates and distance to downtown Seattle and Bellevue. I tested them in two ways. The later-sales test trains on sales before March 10, 2015 and predicts the rest, which is how such a model would be used. The random test holds out 20% of the houses, with all sales of a house on the same side. The random forest and XGBoost were tuned separately for each test, on its training sales only.
 
-| 4,328 unseen sales | Typical error | Average error | Within 20% of the price |
-|---|---:|---:|---:|
-| Middle price of all houses | $150,000 | $226,408 | 31% |
-| XGBoost, tuned | **$35,668** | **$62,059** | **84%** |
+| Model | Later sales: mean absolute error | Later sales: median error | Random split: mean absolute error | Random split: median error |
+|---|---:|---:|---:|---:|
+| Median price of the training sales | $224,800 | 33.0% | $226,400 | 34.4% |
+| Linear regression (OLS) | $85,100 | 11.2% | $77,700 | 10.7% |
+| Random forest | $80,200 | 10.1% | $69,500 | 8.5% |
+| XGBoost | $74,100 | 10.0% | $62,100 | 8.0% |
 
-Location carries most of the information, then size, then the quality grade.
+On later sales, the 95% interval for XGBoost is $70,800 to $77,500, and its error is 13% below linear regression (11% to 15%). The random split looks better for every model except the overall median. XGBoost loses the most, with a 19% higher error on later sales. In that test, 90 of the later sales are of houses that were also sold in the training period, so the split is by time only.
 
-<p align="center"><img src="reports/latest/figures/eda-final-diag.png" width="820" alt="Predicted against actual prices, error by predicted price, error distribution and error by price group"></p>
+## Price drift in spring 2015
 
-## The worst misses
+To see where the error comes from, I predicted every sale with a model fitted to the other four fifths of the houses and compared the sale price with the prediction by month.
 
-142 houses sold for more than 40% below the prediction. Nothing in the file explains why: they are ordinary, mostly older houses. But 8% of them appear in the file a second time, against 1.6% of the rest. Here is every house that was sold twice:
+<p align="center"><img src="reports/figures/months.png" width="760" alt="Median signed error by month with 95 percent intervals. Within 2 percent of zero until January 2015, then rising to 8 percent in May"></p>
 
-<p align="center"><img src="reports/figures/sold_twice.png" width="760" alt="First and last price of 176 houses sold twice. Most points are far above the line of equal prices"></p>
+Until January 2015 the median difference stays within 2% of zero. By May, houses sell for 7.9% more than predicted. The file holds only one full spring, so a seasonal effect and a rising market cannot be separated.
 
-A typical one gained **54% in six months**, while the market moved by a few percent. Someone probably bought it cheap, fixed it up and sold it.
+The same shortfall appears on later sales, where the median sale is 7.2% above the prediction (6.6% to 7.7%). Refitting is the usual remedy, so I tested three monthly schedules against fitting once.
 
-The file does not show that. Size, grade, condition and renovation year are the same at both sales, for all 176 houses. It seems to hold one description per house and not one per sale. The model gets the same inputs for two very different prices, so it is about 23% too high on the first sale and 16% too low on the last. Better tuning cannot fix that.
+<p align="center"><img src="reports/figures/refit.png" width="760" alt="Median signed error in March, April and May 2015 under four refitting schedules. Adding the sale date brings it closest to zero"></p>
 
-## Then spring came
+| Schedule | Sale price above prediction, median | Mean absolute error |
+|---|---:|---:|
+| Fitted once | 7.2% | $74,100 |
+| Refitted monthly on all past sales | 6.8% | $72,900 |
+| Refitted monthly on the last three months | 4.4% | $76,200 |
+| Refitted monthly on all past sales, with sale date as an input | 1.9% | $66,900 |
 
-<p align="center"><img src="reports/figures/months.png" width="760" alt="Median difference between sale price and prediction by month. Near zero until January 2015, then rising to 7 percent in May"></p>
+Refitting alone changes little, because older sales still dominate and the model has no information about time. A three-month window reduces the shortfall but discards most of the training data. Adding the sale date keeps all the data and lowers the mean absolute error by 10% (8% to 11%). The schedules were compared on a single spring, so the gain should be confirmed on another year.
 
-For nine months the model is about right. From February 2015 houses sell for more than it expects, 7% more by May. It could be the season or a rising market. With only one full spring in the file, I cannot tell.
+## The largest misses
 
-It does explain why a random test looks too good. Trained on sales before 10 March 2015 and tested on later ones, the average error of the untuned model is $76,094 and not $65,027, or 17% higher. That is the better guide for new listings.
+Of all sales, 139 ended more than 40% below the prediction. Among these, 12% (8% to 19%) are of houses that appear in the file more than once, compared with 1.6% of the other sales. This led to a closer look at all 176 houses sold more than once.
 
-## What I would ask for
+<p align="center"><img src="reports/figures/sold_twice.png" width="740" alt="First and last price of 176 houses sold more than once. Most points are far above the line of equal prices"></p>
 
-The state of the house on the day of each sale, and a few more years. Until then I would not use the model on a house that was just renovated, and I would check its prices against recent sales every month.
+Their price rose by a median of 54% (48% to 60%) between the first and the last sale, with a median of 178 days in between. All 18 recorded attributes, including grade, condition and year of renovation, are identical at both sales for every house. The file appears to store one description per house, so the model sees the same inputs for two very different prices. The first sale is typically 24% below its prediction and the last one 15% above. Renovation between the sales is a plausible reason that the file cannot confirm, and further tuning cannot remove this error.
 
-## Pipeline and code
+Houses resold within a year are a selected group. The 54% describes them and is not an estimate of the return on a typical house.
 
-<details>
-<summary>Five steps, from features to report</summary>
+## Limitations
 
-| Step | What | Entry point |
-|---|---|---|
-| 1 | Feature-engineering comparison: five feature sets (A raw numeric, B + row-wise features, C + ZIP target encoding, D + hot-ZIP flag and price tier, E + coordinates and distance to downtown Seattle and Bellevue) | `scripts/run_features.R` |
-| 2 | Model comparison: OLS, ridge, lasso, elastic net, random forest, gbm and XGBoost, under a random split and a time split, with repeated 5-fold cross-validation grouped by property | `scripts/run_models.R` |
-| 3 | Random-search tuning of the three tree models (20 trials each by default) | `scripts/run_tuning.R` |
-| 4 | Final model: test-set diagnostics, learning curve, feature importance and SHAP values | `scripts/run_final.R` |
-| 5 | Source audit, exploratory summaries, figures and the HTML report | `scripts/run_eda.R` |
+The data cover one county and 13 months that ended in 2015. Recording the condition of the house at each sale and adding more years would address the two problems above. Without them, predictions for recently renovated houses need a manual check, and signed error by month should be monitored.
 
-Every step that learns from data (imputation medians, scaling, ZIP encodings,
-ZIP grouping, the outlier band) is fitted on training rows only.
+## Code
 
-Results: `reports/latest/final/final_metrics.csv` and `reports/latest/modeling/ev_test.csv`. The models fit log price and are scored in dollars.
+R 4.5 with glmnet, ranger, xgboost, gbm and ggplot2. Everything that learns from data (imputation, scaling, ZIP encoding, outlier limits, tuning) is fitted on training rows only.
 
-</details>
+| Script | Purpose |
+|---|---|
+| `scripts/run_features.R` | compares five feature sets |
+| `scripts/run_models.R` | compares seven models on both tests |
+| `scripts/run_tuning.R` | random search for the three tree models |
+| `scripts/run_final.R` | final model, learning curve, SHAP values |
+| `scripts/run_validation.R` | tables above and out-of-fold predictions for all sales |
+| `scripts/run_eda.R` | data audit and HTML report; run last |
+| `scripts/make_readme_figures.R` | figures above and [`reports/readme_numbers.csv`](reports/readme_numbers.csv) |
 
-<details>
-<summary>Run it</summary>
-
-R 4.5.2 was used for the saved results. The data audit and exploratory code are
-base R; the modelling steps need `glmnet`, `ranger`, `xgboost` and `gbm`.
-
-```bash
-Rscript -e "install.packages(c('glmnet', 'ranger', 'xgboost', 'gbm'))"
-
+```sh
+git clone https://github.com/q-vietle/king-county-house-prices.git
+cd king-county-house-prices
 Rscript tests/run_tests.R
-
-Rscript scripts/run_features.R
-Rscript scripts/run_models.R
-Rscript scripts/run_tuning.R
-Rscript scripts/run_final.R
-Rscript scripts/run_eda.R
+Rscript scripts/make_readme_figures.R
 ```
 
-Run `run_eda.R` last: it builds the report from the CSVs the other steps
-write, and omits a section when its CSVs are missing. Results go to `outputs/`,
-which is not tracked; `outputs/eda.html` is the report.
-
-Every script accepts `--data PATH` and `--output PATH`. The modelling scripts
-also accept `--seed N` (default 42); `run_models.R` accepts `--repeats N` and
-`run_tuning.R` accepts `--trials N`.
-
-Without the modelling packages, the test suite runs its data-quality and
-exploratory checks and skips the model-fitting ones.
-
-</details>
-
-<details>
-<summary>Layout</summary>
-
-```
-data.csv            # King County house sales
-R/                  # data validation, EDA, features, models, report and figures
-scripts/            # one entry point per pipeline step
-tests/              # dependency-free test runner and checks
-reports/figures/    # figures on this page
-reports/latest/     # reviewed snapshot of a full run: report, figures and CSVs
-.github/workflows/  # CI on Ubuntu and Windows
-```
-
-</details>
-
-This began as a class project in regression analysis and was later rebuilt
-around the full King County dataset. The original PDF write-ups are in the git
-history before the restructure.
+The other scripts write to `outputs/`. A reviewed snapshot is in [`reports/latest/`](reports/latest), including [scores with intervals](reports/latest/validation/split_scores.csv).
